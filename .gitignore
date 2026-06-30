@@ -5,9 +5,4 @@ build/
 .DS_Store
 npm-debug.log*
 
-# Course data is user-generated content — usually you don't want to commit it.
-# Comment these two lines out if you DO want your course files in git.
-server/data/courses/*.json
-server/data/images/*
-!server/data/courses/.gitkeep
-!server/data/images/.gitkeep
+
