@@ -4,18 +4,13 @@ A simple React project for building course structures: enter a course title, add
 and nested subtopics, write content, and place images anywhere over the content
 (drag them freely, like inserting a floating image in Microsoft Word).
 
-Each course is saved as **its own local JSON file** on disk, so your course library
-is literally a folder of course documents — easy to back up, copy, or version control.
+On Netlify, course documents are stored in Netlify Database and uploaded images are
+stored in Netlify Blobs, so course data persists across deploys.
 
 ## Project layout
 
 ```
 course-builder/
-├── server/                 Express API — reads/writes the local course files
-│   ├── server.js
-│   └── data/
-│       ├── courses/        One .json file per course (created automatically)
-│       └── images/         Uploaded images referenced by courses
 ├── client/                 React app (Vite)
 │   └── src/
 │       ├── App.jsx
@@ -25,14 +20,15 @@ course-builder/
 │           ├── Sidebar.jsx        Course list + "create course" form
 │           ├── TopicNode.jsx      Recursive topic/subtopic heading + body
 │           └── ContentCanvas.jsx  Text + freely draggable images
-└── package.json            Convenience scripts to run both at once
+├── db/                     Drizzle schema and Netlify Database client
+├── netlify/functions/      Serverless API for courses and uploads
+└── package.json            Convenience scripts to run locally and build
 ```
 
 ## How it works
 
 - **Course title first.** Type a title in the sidebar and click "Create course."
-  This immediately creates `server/data/courses/<your-title>.json` — a real file
-  on disk that represents that course.
+  This immediately creates a persistent course record in Netlify Database.
 - **Topics & subtopics.** Each course has a list of topics; each topic can have its
   own subtopics (up to 2 levels deep), each rendered as a Word-style heading
   (H2/H3/H4) above its content, exactly like a structured document outline.
@@ -41,7 +37,7 @@ course-builder/
   it floats freely and stays exactly where you drop it, the way Word lets you
   drag a picture over a paragraph. Use the +/− buttons to resize, and ✕ to remove.
 - **Save course.** Click "Save course" to write the full topic tree (headings,
-  text, and image positions) back to that course's own JSON file.
+  text, and image positions) back to the database.
 
 ## Running it locally
 
@@ -63,9 +59,9 @@ cd server && npm install && npm start     # API on http://localhost:4000
 cd client && npm install && npm run dev   # App on  http://localhost:5173
 ```
 
-## Data format
+## Course document format
 
-Each course file looks like this:
+A course document looks like this:
 
 ```json
 {
@@ -77,7 +73,7 @@ Each course file looks like this:
       "heading": "Plant Anatomy",
       "text": "Plants are made up of...",
       "images": [
-        { "id": "x1y2z3", "url": "/images/img_169..._1.png", "x": 24, "y": 80, "width": 220 }
+        { "id": "x1y2z3", "url": "/api/images/img_169..._1.png", "x": 24, "y": 80, "width": 220 }
       ],
       "subtopics": [
         { "id": "...", "heading": "Roots", "text": "...", "images": [], "subtopics": [] }

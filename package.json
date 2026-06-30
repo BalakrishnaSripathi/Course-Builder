@@ -3,12 +3,20 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "build": "npm --prefix client install && npm --prefix client run build",
     "install:all": "cd server && npm install && cd ../client && npm install",
     "server": "cd server && npm start",
     "client": "cd client && npm run dev",
     "dev": "concurrently \"npm:server\" \"npm:client\""
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "@netlify/functions": "^5.3.0",
+    "concurrently": "^8.2.2",
+    "drizzle-kit": "^1.0.0-beta.22"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.7.9",
+    "@netlify/database": "^1.1.0",
+    "drizzle-orm": "^1.0.0-beta.22"
   }
 }
