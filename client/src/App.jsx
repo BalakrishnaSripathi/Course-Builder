@@ -42,7 +42,7 @@ export default function App() {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Delete this course and its local file? This cannot be undone.")) return;
+    if (!window.confirm("Delete this course? This cannot be undone.")) return;
     await deleteCourse(id);
     const list = await refreshList();
     if (activeId === id) {
@@ -60,7 +60,7 @@ export default function App() {
     const saved = await saveCourse(activeId, doc);
     setDoc(saved);
     await refreshList();
-    setStatus("Saved to " + activeId + ".json");
+    setStatus("Saved");
     setTimeout(() => setStatus(""), 2000);
   };
 
@@ -96,7 +96,7 @@ export default function App() {
         {!doc ? (
           <div className="no-course">
             <h1>Start your first course</h1>
-            <p>Enter a course title on the left. Each course is saved as its own local JSON file on disk.</p>
+            <p>Enter a course title on the left. Courses are saved to the site database.</p>
           </div>
         ) : (
           <>
